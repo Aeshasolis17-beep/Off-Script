@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17151d">
+<title>OFF SCRIPT | Find Your Rhythm</title>
+
+<style>
+:root {
+  --purple:#a78bfa;
+  --deep:#17151d;
+  --lavender:#f1ecfa;
+  --muted:#85808f;
+  --border:#e9e5ef;
+  --white:#ffffff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f7f5fa;
+  color:#211e28;
+}
+button,input,textarea { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
+
+header {
+  height:65px;
+  background:var(--deep);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.logo span { color:var(--purple); }
+.header-right { color:#c7b7f5;font-size:13px; }
+
+main {
+  max-width:650px;
+  margin:auto;
+  padding:20px 15px 100px;
+}
+.page-title {
+  font-size:25px;
+  font-weight:800;
+  margin:5px 0;
+}
+.subtitle { color:var(--muted);font-size:13px; }
+
+.welcome {
+  background:linear-gradient(130deg,#251c35,#554078);
+  color:white;
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:23px;
+}
+.welcome h2 { font-size:25px;margin:0 0 8px; }
+.welcome p { color:#e5dafa;font-size:14px;line-height:1.5; }
+.pill {
+  display:inline-block;
+  background:#ffffff20;
+  color:#e6d9ff;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:11px;
+  margin-bottom:12px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:17px;
+  margin:15px 0;
+}
+.row {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.avatar {
+  width:43px;height:43px;
+  border-radius:50%;
+  background:var(--lavender);
+  color:#7854bc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  flex-shrink:0;
+}
+.user-name { font-weight:bold;font-size:14px; }
+.user-tag { color:var(--muted);font-size:12px;margin-top:4px; }
+.post-text { font-size:14px;line-height:1.6;margin:15px 0; }
+.post-image {
+  width:100%;
+  max-height:360px;
+  object-fit:cover;
+  border-radius:13px;
+}
+.post-actions {
+  display:flex;
+  gap:20px;
+  padding-top:13px;
+  border-top:1px solid var(--border);
+  margin-top:13px;
+}
+.action {
+  border:0;
+  background:none;
+  color:#77717f;
+  font-size:13px;
+  padding:5px 0;
+}
+.action.active { color:#8c62d5;font-weight:bold; }
+
+.primary {
+  background:var(--purple);
+  color:#21172e;
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  font-weight:bold;
+}
+.secondary {
+  background:var(--lavender);
+  color:#67449e;
+  border:0;
+  border-radius:12px;
+  padding:11px 15px;
+  font-weight:bold;
+}
+.full { width:100%; }
+
+input,textarea {
+  width:100%;
+  border:1px solid var(--border);
+  background:#faf9fc;
+  border-radius:11px;
+  padding:13px;
+  margin:7px 0 13px;
+  outline:none;
+}
+input:focus,textarea:focus {
+  border-color:var(--purple);
+}
+textarea { resize:vertical;min-height:90px; }
+
+nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+  z-index:20;
+}
+nav button {
+  background:none;
+  border:0;
+  color:#898391;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:10px;
+  min-width:53px;
+}
+nav button span { font-size:21px; }
+nav button.active { color:#8258c4;font-weight:bold; }
+
+.tabs {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin:18px 0;
+}
+.tab {
+  border:1px solid var(--border);
+  background:white;
+  padding:10px 14px;
+  border-radius:20px;
+  white-space:nowrap;
+  color:#77717f;
+}
+.tab.active {
+  background:var(--deep);
+  color:white;
+  border-color:var(--deep);
+}
+.feature-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  margin:12px 0;
+}
+.feature-card h3 { margin:0 0 8px; }
+.feature-card p { color:var(--muted);font-size:13px;line-height:1.5; }
+.tag {
+  display:inline-block;
+  background:var(--lavender);
+  color:#7651b5;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:11px;
+}
+.profile-cover {
+  height:135px;
+  border-radius:17px;
+  background:linear-gradient(130deg,#30233e,#a78bfa);
+}
+.profile-avatar {
+  width:85px;height:85px;
+  border-radius:50%;
+  background:#eee5ff;
+  border:5px solid white;
+  color:#7049ad;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  font-weight:bold;
+  margin-top:-42px;
+  position:relative;
+}
+.stats {
+  display:flex;
+  justify-content:space-around;
+  text-align:center;
+  margin:22px 0;
+}
+.stats strong { display:block;font-size:19px; }
+.stats small { color:var(--muted); }
+
+.auth-screen {
+  min-height:100vh;
+  background:var(--deep);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.auth-box {
+  background:white;
+  padding:27px;
+  border-radius:22px;
+  width:100%;
+  max-width:390px;
+}
+.auth-logo {
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.auth-logo span { color:#9974d9; }
+.auth-box p { color:var(--muted);font-size:13px;line-height:1.5; }
+.link {
+  background:none;
+  border:0;
+  color:#835ac5;
+  font-weight:bold;
+  padding:12px 0;
+}
+.empty {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+}
+.notice {
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.5;
+  margin-top:15px;
+}
+@media(min-width:700px) {
+  main { padding-top:30px; }
+  nav { max-width:650px;margin:auto;border-radius:15px 15px 0 0;left:50%;transform:translateX(-50%); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN AND REGISTRATION -->
+<section id="auth" class="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">OFF <span>SCRIPT.</span></div>
+    <p>Find your rhythm. Find your people.</p>
+
+    <div id="loginForm">
+      <h2>Welcome back, dancer.</h2>
+      <p>Log in to your dance community.</p>
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button class="primary full" onclick="login()">Log In</button>
+      <button class="secondary full" style="margin-top:10px" onclick="demoLogin()">Explore Demo Account</button>
+      <p>New to OFF SCRIPT?
+        <button class="link" onclick="showRegister()">Create an account</button>
+      </p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h2>Join the movement.</h2>
+      <p>Create your dancer profile.</p>
+      <input id="regName" placeholder="Full name">
+      <input id="regUsername" placeholder="Username">
+      <input id="regEmail" type="email" placeholder="Email address">
+      <input id="regPassword" type="password" placeholder="Password">
+      <input id="regStyle" placeholder="Your dance style (e.g. Hip-hop)">
+      <button class="primary full" onclick="register()">Create Account</button>
+      <button class="link" onclick="showLogin()">Back to login</button>
+    </div>
+    <div class="notice">OFF SCRIPT is a dance-focused community prototype.</div>
+  </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="hidden">
+<header>
+  <div class="logo">OFF <span>SCRIPT.</span></div>
+  <div class="header-right">✦ THE DANCE COMMUNITY</div>
+</header>
+
+<main id="content"></main>
+
+<nav>
+  <button data-page="feed" onclick="go('feed')"><span>⌂</span>Feed</button>
+  <button data-page="match" onclick="go('match')"><span>♡</span>Match</button>
+  <button data-page="create" onclick="go('create')"><span>＋</span>Create</button>
+  <button data-page="calls" onclick="go('calls')"><span>✦</span>Calls</button>
+  <button data-page="profile" onclick="go('profile')"><span>♙</span>Profile</button>
+</nav>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function getData(key,fallback) {
+  try {
+    const value=JSON.parse(localStorage.getItem(key));
+    return value===null?fallback:value;
+  } catch(e) { return fallback; }
+}
+function save(key,value) {
+  localStorage.setItem(key,JSON.stringify(value));
+}
+let user=getData("offUser",null);
+let posts=getData("offPosts",[]);
+let saved=getData("offSaved",[]);
+let matches=getData("offMatches",[]);
+let page="feed";
+
+const demoUser={
+  name:"Aesha Solis",
+  username:"aesha",
+  email:"demo@offscript.com",
+  password:"dance123",
+  style:"Hip-hop, Contemporary"
+};
+
+function showLogin() {
+  $("loginForm").classList.remove("hidden");
+  $("registerForm").classList.add("hidden");
+}
+function showRegister() {
+  $("loginForm").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+}
+function login() {
+  const email=$("loginEmail").value.trim().toLowerCase();
+  const password=$("loginPassword").value;
+  const account=getData("offAccount",null);
+  const candidate=account || demoUser;
+
+  if(email===candidate.email.toLowerCase() && password===candidate.password) {
+    user=candidate;
+    save("offUser",user);
+    startApp();
+  } else {
+    alert("Incorrect email or password. Please register or try the demo account.");
+  }
+}
+function demoLogin() {
+  user=demoUser;
+  save("offUser",user);
+  startApp();
+}
+function register() {
+  const name=$("regName").value.trim();
+  const username=$("regUsername").value.trim().replace("@","");
+  const email=$("regEmail").value.trim();
+  const password=$("regPassword").value;
+  const style=$("regStyle").value.trim();
+
+  if(!name||!username||!email||!password) {
+    alert("Please complete all required fields.");
+    return;
+  }
+  if(password.length<6) {
+    alert("Password must be at least 6 characters.");
+    return;
+  }
+  user={name,username,email,password,style:style||"Dancer"};
+  save("offAccount",user);
+  save("offUser",user);
+  startApp();
+}
+function startApp() {
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  render();
+}
+function logout() {
+  localStorage.removeItem("offUser");
+  user=null;
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+  showLogin();
+}
+function go(next) {
+  page=next;
+  render();
+  window.scrollTo(0,0);
+}
+function esc(value) {
+  return String(value||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function initials(name) {
+  return esc((name||"D").split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase());
+}
+function avatar(name) {
+  return `<div class="avatar">${initials(name)}</div>`;
+}
+function postCard(p) {
+  return `<article class="card">
+    <div class="row">
+      ${avatar(p.name)}
+      <div style="flex:1">
+        <div class="user-name">${esc(p.name)}</div>
+        <div class="user-tag">@${esc(p.username)} · ${esc(p.style||"Dancer")}</div>
+      </div>
+    </div>
+    <div class="post-text">${esc(p.text)}</div>
+    ${p.image?`<img class="post-image" src="${p.image}" alt="Dance post">`:""}
+    <div class="post-actions">
+      <button class="action ${p.likes.includes(user.username)?"active":""}" onclick="likePost('${p.id}')">♡ ${p.likes.length} Like</button>
+      <button class="action" onclick="commentPost('${p.id}')">◯ Comment</button>
+      <button class="action ${saved.includes(p.id)?"active":""}" onclick="savePost('${p.id}')">♧ Save</button>
+    </div>
+  </article>`;
+}
+function feedPage() {
+  const sample=[
+    {
+      id:"sample1",name:"Mika Santos",username:"mika.moves",
+      style:"Hip-hop",text:"Every rehearsal brings us one step closer to the stage. Keep showing up. 💜",
+      likes:[],image:"",comments:[]
+    },
+    {
+      id:"sample2",name:"The Movement Crew",username:"movementcrew",
+      style:"Contemporary",text:"Looking for inspiration in every movement. What dance style are you exploring lately?",
+      likes:[],image:"",comments:[]
+    }
+  ];
+  const all=[...posts,...sample];
+  return `<div class="welcome">
+    <span class="pill">WELCOME TO THE MOVEMENT</span>
+    <h2>Find your rhythm.<br>Find your people.</h2>
+    <p>A space for dancers to create, connect, and discover their next opportunity.</p>
+  </div>
+  <div class="row" style="justify-content:space-between">
+    <div><div class="page-title">DanceFeed</div><div class="subtitle">Your world, in every move.</div></div>
+    <button class="primary" onclick="go('create')">＋ Post</button>
+  </div>
+  ${all.map(postCard).join("")}`;
+}
+function likePost(id) {
+  const p=posts.find(x=>x.id===id);
+  if(!p) {
+    const sample=posts.find(x=>x.id===id);
+    if(sample) return;
+    alert("You can like community posts. This sample post is for preview only.");
+    return;
+  }
+  p.likes=p.likes||[];
+  p.likes=p.likes.includes(user.username)
+    ?p.likes.filter(x=>x!==user.username)
+    :[...p.likes,user.username];
+  save("offPosts",posts);
+  render();
+}
+function savePost(id) {
+  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+  save("offSaved",saved);
+  render();
+}
+function commentPost(id) {
+  const message=prompt("Write your comment:");
+  if(!message||!message.trim())return;
+  const p=posts.find(x=>x.id===id);
+  if(!p)return;
+  p.comments=p.comments||[];
+  p.comments.push({name:user.name,text:message.trim()});
+  save("offPosts",posts);
+  alert("Comment added!");
+}
+function createPage() {
+  return `<div class="page-title">Create a Post</div>
+  <p class="subtitle">Share your dance journey with the community.</p>
+  <div class="card">
+    <div class="row">${avatar(user.name)}<b>${esc(user.name)}</b></div>
+    <textarea id="postText" placeholder="What's happening in your dance world?"></textarea>
+    <label class="subtitle">Add a dance photo (optional)</label>
+    <input id="postImage" type="file" accept="image/*">
+    <button class="primary full" onclick="publish()">Publish Post</button>
+  </div>`;
+}
+function publish() {
+  const text=$("postText").value.trim();
+  const file=$("postImage").files[0];
+  if(!text&&!file) {
+    alert("Please write something or select a photo.");
+    return;
+  }
+  const addPost=image=>{
+    posts.unshift({
+      id:Date.now().toString(),
+      name:user.name,username:user.username,
+      style:user.style||"Dancer",
+      text, image,likes:[],comments:[]
+    });
+    save("offPosts",posts);
+    go("feed");
+  };
+  if(file) {
+    if(file.size>2*1024*1024) {
+      alert("Please choose an image smaller than 2 MB.");
+      return;
+    }
+    const reader=new FileReader();
+    reader.onload=e=>addPost(e.target.result);
+    reader.readAsDataURL(file);
+  } else addPost("");
+}
+function profilePage() {
+  const mine=posts.filter(p=>p.username===user.username);
+  return `<div class="profile-cover"></div>
+    <div class="profile-avatar">${initials(user.name)}</div>
+    <h2 style="margin:5px 0">${esc(user.name)}</h2>
+    <div class="subtitle">@${esc(user.username)}</div>
+    <p>${esc(user.style||"Dancer")}</p>
+    <div class="stats">
+      <div><strong>${mine.length}</strong><small>Posts</small></div>
+      <div><strong>0</strong><small>Followers</small></div>
+      <div><strong>0</strong><small>Following</small></div>
+    </div>
+    <div class="card">
+      <b>About Me</b>
+      <p class="subtitle">A dancer finding my rhythm, one step at a time.</p>
+      <button class="secondary" onclick="editProfile()">Edit Profile</button>
+    </div>
+    <h3>My Dance Posts</h3>
+    ${mine.length?mine.map(postCard).join(""):'<div class="empty">Your dance journey starts here. Create your first post!</div>'}
+    <button class="secondary full" onclick="logout()">Log Out</button>`;
+}
+function editProfile() {
+  const name=prompt("Your display name:",user.name);
+  if(name===null)return;
+  const style=prompt("Your dance styles:",user.style||"");
+  user.name=name.trim()||user.name;
+  user.style=style===null?user.style:style;
+  save("offUser",user);
+  save("offAccount",user);
+  render();
+}
+function matchPage() {
+  const dancers=[
+    {name:"Mika Santos",style:"Hip-hop",location:"Manila",exp:"5 years"},
+    {name:"Jules Reyes",style:"Contemporary",location:"Cavite",exp:"3 years"},
+    {name:"Sam Rivera",style:"Street Dance",location:"Makati",exp:"4 years"}
+  ];
+  return `<div class="page-title">Dance Match ♡</div>
+  <p class="subtitle">Find someone who moves like you.</p>
+  <div class="feature-card">
+    <div style="font-size:50px;text-align:center">💃</div>
+    <h3>Find your dance partner.</h3>
+    <p>Discover dancers who share your interests, styles, and passion.</p>
+  </div>
+  ${dancers.map((d,i)=>`<div class="feature-card">
+    <div class="row">${avatar(d.name)}<div><b>${d.name}</b><div class="user-tag">${d.location}</div></div></div>
+    <p>${d.style} · ${d.exp} experience</p>
+    <button class="secondary" onclick="passDancer('${d.name}')">Pass</button>
+    <button class="primary" onclick="matchDancer('${d.name}')">♡ Connect</button>
+  </div>`).join("")}
+  <div class="notice">Matching is simulated in this prototype.</div>`;
+}
+function passDancer(name) {
+  alert("You passed on "+name+".");
+}
+function matchDancer(name) {
+  if(!matches.includes(name))matches.push(name);
+  save("offMatches",matches);
+  alert("Connection request sent to "+name+"! (Demo feature)");
+}
+function callsPage() {
+  const calls=[
+    ["ChoreoCall","🎬","Find choreographers for your next project.","Discover creative talent and choreography portfolios."],
+    ["CrewCall","👥","Join an existing dance crew.","Find teams recruiting dancers."],
+    ["CastingCall","🎭","Build a new team from scratch.","Create casting opportunities and find members."],
+    ["StageCall","🏆","Discover competitions and classes.","Explore upcoming dance events and training opportunities."]
+  ];
+  return `<div class="page-title">The Calls</div>
+  <p class="subtitle">Your next opportunity starts here.</p>
+  ${calls.map(c=>`<div class="feature-card">
+    <div style="font-size:30px">${c[1]}</div>
+    <h3>${c[0]}</h3><b style="font-size:13px">${c[2]}</b>
+    <p>${c[3]}</p>
+    <button class="secondary" onclick="openCall('${c[0]}')">Explore ${c[0]} →</button>
+  </div>`).join("")}`;
+}
+function openCall(name) {
+  alert(name+" will be developed in the next development stage.");
+}
+function render() {
+  const pages={
+    feed:feedPage,
+    create:createPage,
+    profile:profilePage,
+    match:matchPage,
+    calls:callsPage
+  };
+  $("content").innerHTML=(pages[page]||feedPage)();
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+}
+
+if(user) startApp();
+</script>
+</body>
+</html>
